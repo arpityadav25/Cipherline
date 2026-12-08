@@ -1,0 +1,6 @@
+{
+  "name": "Cipherline",
+  "description": "Premium end-to-end encrypted browser messaging platform with Signal-grade key exchange, real-time WebSocket relay, and Argon2id encrypted cloud backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

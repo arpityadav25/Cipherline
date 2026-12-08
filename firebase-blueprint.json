@@ -1,0 +1,704 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public directory profile and Signal X3DH identity/signed prekey bundle with zero PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_.\\-]+$"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "uniqueKey": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^[0-9]{9}$"
+        },
+        "ikDhPub": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1024
+        },
+        "ikSignPub": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1024
+        },
+        "spkPub": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1024
+        },
+        "spkSig": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1024
+        },
+        "spkId": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "handle",
+        "ikDhPub",
+        "ikSignPub",
+        "spkPub",
+        "spkSig",
+        "spkId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserUniqueKey": {
+      "title": "UserUniqueKey",
+      "description": "Database-unique 9-digit account-discovery lookup key mapping to a user UID.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^[0-9]{9}$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["key", "uid", "createdAt"]
+    },
+    "OneTimePreKey": {
+      "title": "OneTimePreKey",
+      "description": "Single-use X3DH ECDH P-256 ephemeral prekey published by a user.",
+      "type": "object",
+      "properties": {
+        "opkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pub": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1024
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["opkId", "ownerUid", "pub", "createdAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Owner-only PII record containing email and account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Pending, accepted, or rejected friend request between two accounts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "toUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participants": {
+          "type": "array"
+        },
+        "fromName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "fromPhotoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "fromUniqueKey": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^[0-9]{9}$"
+        },
+        "toName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "toPhotoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "toUniqueKey": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^[0-9]{9}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fromUid",
+        "toUid",
+        "participants",
+        "fromName",
+        "fromPhotoUrl",
+        "fromUniqueKey",
+        "toName",
+        "toPhotoUrl",
+        "toUniqueKey",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Friend": {
+      "title": "Friend",
+      "description": "Accepted mutual friend contact under a user's private contact list.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_.\\-]+$"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "uniqueKey": {
+          "type": "string",
+          "maxLength": 9
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "ownerUid",
+        "displayName",
+        "handle",
+        "photoUrl",
+        "uniqueKey",
+        "requestId",
+        "createdAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification for incoming friend requests and accepted friend approvals.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["friend_request", "friend_accepted"]
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "actorPhotoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "actorUniqueKey": {
+          "type": "string",
+          "maxLength": 9
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected", "info"]
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "type",
+        "requestId",
+        "actorUid",
+        "actorName",
+        "actorPhotoUrl",
+        "actorUniqueKey",
+        "status",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EncryptedBackup": {
+      "title": "EncryptedBackup",
+      "description": "Argon2id + AES-256-GCM encrypted key and chat history backup owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "kdf": {
+          "type": "string",
+          "enum": ["argon2id"]
+        },
+        "saltB64": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "ivB64": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 64
+        },
+        "ciphertextB64": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 700000
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "version",
+        "kdf",
+        "saltB64",
+        "ivB64",
+        "ciphertextB64",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Two-party E2EE conversation metadata with user-scoped deletion/hide state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participants": {
+          "type": "array"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "disappearingSeconds": {
+          "type": "integer"
+        },
+        "hiddenFor": {
+          "type": "array"
+        },
+        "clearedAtMsByUid": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "participants",
+        "createdBy",
+        "disappearingSeconds",
+        "createdAt",
+        "updatedAt",
+        "lastMessageAt"
+      ]
+    },
+    "EncryptedMessage": {
+      "title": "EncryptedMessage",
+      "description": "End-to-end encrypted Double Ratchet message envelope.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ciphertextB64": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 65536
+        },
+        "ivB64": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 64
+        },
+        "header": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "delivered", "read"]
+        },
+        "disappearingSeconds": {
+          "type": "integer"
+        },
+        "expiresAtMs": {
+          "type": "integer"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "senderId",
+        "recipientId",
+        "ciphertextB64",
+        "ivB64",
+        "header",
+        "status",
+        "disappearingSeconds",
+        "expiresAtMs",
+        "reactions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EncryptedAttachmentBlob": {
+      "title": "EncryptedAttachmentBlob",
+      "description": "AES-256-GCM encrypted attachment manifest or inline ciphertext stored under a conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ciphertextB64": {
+          "type": "string",
+          "maxLength": 920000
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "conversationId", "senderId", "createdAt"]
+    },
+    "EncryptedAttachmentChunk": {
+      "title": "EncryptedAttachmentChunk",
+      "description": "Ordered ciphertext chunk for encrypted attachments larger than a single Firestore document.",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "blobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dataB64": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["index", "blobId", "conversationId", "senderId", "dataB64", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/usersPublic/{uid}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public PreKey bundle and discovery profile without email PII."
+    },
+    "/userKeys/{key}": {
+      "schema": { "$ref": "#/entities/UserUniqueKey" },
+      "description": "Unique 9-digit key index mapping to user UID for exact-match discovery."
+    },
+    "/usersPublic/{uid}/opks/{opkId}": {
+      "schema": { "$ref": "#/entities/OneTimePreKey" },
+      "description": "One-time prekeys for asynchronous X3DH session setup."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only private profile PII."
+    },
+    "/users/{uid}/friends/{peerUid}": {
+      "schema": { "$ref": "#/entities/Friend" },
+      "description": "Accepted mutual friends visible in the user's Contacts tab."
+    },
+    "/users/{uid}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Owner-only friend request and approval notifications."
+    },
+    "/users/{uid}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/EncryptedBackup" },
+      "description": "Owner-only Argon2id encrypted backup blobs."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Pairwise friend request state machine."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Two-participant encrypted conversation channels."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EncryptedMessage" },
+      "description": "Encrypted Double Ratchet message envelopes."
+    },
+    "/conversations/{conversationId}/blobs/{blobId}": {
+      "schema": { "$ref": "#/entities/EncryptedAttachmentBlob" },
+      "description": "Encrypted attachment blob/manifest accessible only to conversation participants."
+    },
+    "/conversations/{conversationId}/blobs/{blobId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/EncryptedAttachmentChunk" },
+      "description": "Ordered ciphertext chunks for large encrypted attachments."
+    }
+  }
+}
